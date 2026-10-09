@@ -1,4 +1,4 @@
-import { forwardRef, type ReactNode } from 'react';
+import { createContext, forwardRef, useContext, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { colors, fonts, MAX_WIDTH, useBreakpoint } from '@/theme';
 import { Footer } from './Footer';
@@ -33,14 +33,42 @@ export function Section({
   );
 }
 
+/** When true, the text primitives below center themselves. */
+const CenterContext = createContext(false);
+
+/** Hook for custom text inside a PhoneCentered block. */
+export function useCentered() {
+  return useContext(CenterContext);
+}
+
+/**
+ * Centers its contents (and the Eyebrow/H1/H2/Body text inside) on phones only;
+ * on wider screens it is a plain View.
+ */
+export function PhoneCentered({ children, style }: { children: ReactNode; style?: ViewStyle }) {
+  const { isPhone } = useBreakpoint();
+  return (
+    <CenterContext.Provider value={isPhone}>
+      <View style={[style, isPhone && { alignItems: 'center' }]}>{children}</View>
+    </CenterContext.Provider>
+  );
+}
+
+const centerText = { textAlign: 'center' } as const;
+
 export function Eyebrow({ children, color = colors.magenta }: { children: ReactNode; color?: string }) {
-  return <Text style={[styles.eyebrow, { color }]}>{children}</Text>;
+  const centered = useCentered();
+  return <Text style={[styles.eyebrow, { color }, centered && centerText]}>{children}</Text>;
 }
 
 export function H1({ children, color = colors.indigo }: { children: ReactNode; color?: string }) {
   const { isPhone } = useBreakpoint();
+  const centered = useCentered();
   return (
-    <Text accessibilityRole="header" style={[styles.h1, { color, fontSize: isPhone ? 34 : 50, lineHeight: isPhone ? 40 : 58 }]}>
+    <Text
+      accessibilityRole="header"
+      style={[styles.h1, { color, fontSize: isPhone ? 34 : 50, lineHeight: isPhone ? 40 : 58 }, centered && centerText]}
+    >
       {children}
     </Text>
   );
@@ -48,10 +76,11 @@ export function H1({ children, color = colors.indigo }: { children: ReactNode; c
 
 export function H2({ children, color = colors.indigo, center }: { children: ReactNode; color?: string; center?: boolean }) {
   const { isPhone } = useBreakpoint();
+  const centered = useCentered();
   return (
     <Text
       accessibilityRole="header"
-      style={[styles.h2, { color, fontSize: isPhone ? 27 : 38, lineHeight: isPhone ? 33 : 46 }, center && { textAlign: 'center' }]}
+      style={[styles.h2, { color, fontSize: isPhone ? 27 : 38, lineHeight: isPhone ? 33 : 46 }, (center || centered) && centerText]}
     >
       {children}
     </Text>
@@ -59,7 +88,8 @@ export function H2({ children, color = colors.indigo, center }: { children: Reac
 }
 
 export function Body({ children, color = colors.indigo, style }: { children: ReactNode; color?: string; style?: object }) {
-  return <Text style={[styles.body, { color }, style]}>{children}</Text>;
+  const centered = useCentered();
+  return <Text style={[styles.body, { color }, centered && centerText, style]}>{children}</Text>;
 }
 
 const styles = StyleSheet.create({

@@ -2,7 +2,7 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts, useBreakpoint } from '@/theme';
 import { contact } from '@/content';
 import { Button, ButtonRow } from '@/components/Button';
-import { Body, Eyebrow, H1, H2, Page, Section } from '@/components/Layout';
+import { Body, Eyebrow, H1, H2, Page, PhoneCentered, Section } from '@/components/Layout';
 import { CtaBlock } from '@/components/CtaBlock';
 
 const PILLARS = [
@@ -21,21 +21,23 @@ export default function About() {
           <View style={[styles.ring, { width: isPhone ? 170 : 240, height: isPhone ? 170 : 240 }]}>
             <Image source={require('../../assets/fateemah.png')} style={{ width: '100%', height: '100%' }} accessibilityLabel="Mrs. Fateemah Jobe" />
           </View>
-          <View style={{ flexShrink: 1, gap: 14 }}>
+          <PhoneCentered style={{ flexShrink: 1, gap: 14 }}>
             <Eyebrow>About Me</Eyebrow>
             <H1>Real Therapy for Real People.</H1>
-            <Text style={styles.sig}>Mrs. Fateemah Jobe</Text>
+            <Text style={[styles.sig, isPhone && { textAlign: 'center' }]}>Mrs. Fateemah Jobe</Text>
             <Body style={{ fontFamily: fonts.semibold }}>
               Marriage and Family Therapist · Relationships & Sex Therapy · Telehealth
             </Body>
-          </View>
+          </PhoneCentered>
         </View>
       </Section>
 
       <Section>
         <View style={{ maxWidth: 820, gap: 18 }}>
-          <Eyebrow>My Approach</Eyebrow>
-          <H2>Active collaboration, no passive nodding.</H2>
+          <PhoneCentered>
+            <Eyebrow>My Approach</Eyebrow>
+            <H2>Active collaboration, no passive nodding.</H2>
+          </PhoneCentered>
           <Body>
             I don't just sit back, nod, and ask "how does that make you feel?" You deserve more than that. We talk
             about intimacy, sex, and relationship (family, friends, intimate partners) issues with absolute
@@ -53,8 +55,8 @@ export default function About() {
         <View style={[styles.pillars, { flexDirection: isPhone ? 'column' : 'row' }]}>
           {PILLARS.map((p) => (
             <View key={p.title} style={[styles.pillar, !isPhone && { flex: 1 }]}>
-              <Text style={styles.pillarTitle}>{p.title}</Text>
-              <Body color={colors.white} style={{ fontSize: 16, lineHeight: 25 }}>{p.text}</Body>
+              <Text style={[styles.pillarTitle, isPhone && { textAlign: 'center' }]}>{p.title}</Text>
+              <Body color={colors.white} style={{ fontSize: 16, lineHeight: 25, textAlign: isPhone ? 'center' : 'left' }}>{p.text}</Body>
             </View>
           ))}
         </View>

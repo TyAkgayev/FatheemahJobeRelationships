@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { colors, fonts, useBreakpoint } from '@/theme';
-import { Body, Eyebrow, H1, H2, Page, Section } from '@/components/Layout';
+import { Body, Eyebrow, H1, H2, Page, PhoneCentered, Section } from '@/components/Layout';
 import { ConnectingShape, GroundingShape } from '@/components/Shapes';
 import { CtaBlock } from '@/components/CtaBlock';
 
@@ -46,14 +46,14 @@ export default function Services() {
   return (
     <Page ref={scrollRef}>
       <Section background={colors.blush}>
-        <View style={{ maxWidth: 820, gap: 16 }}>
+        <PhoneCentered style={{ maxWidth: 820, gap: 16 }}>
           <Eyebrow>Services</Eyebrow>
           <H1>Real Life, Real Growth.</H1>
           <Body>
             Straight-to-the-point therapy for the things that actually keep you up at night—delivered by
             telehealth, on a schedule that fits real life.
           </Body>
-        </View>
+        </PhoneCentered>
       </Section>
 
       {/* Section 1: Individual Support */}
@@ -99,20 +99,20 @@ function ServiceBlock(props: {
   const { isPhone } = props;
   return (
     <View style={{ gap: 8 }}>
-      <View style={[styles.head, { flexDirection: isPhone ? 'column' : 'row', alignItems: isPhone ? 'flex-start' : 'center' }]}>
+      <PhoneCentered style={{ ...styles.head, ...(isPhone ? {} : { flexDirection: 'row', alignItems: 'center' }) }}>
         {props.shape}
-        <View style={{ flexShrink: 1 }}>
+        <PhoneCentered style={{ flexShrink: 1 }}>
           <Eyebrow>{props.eyebrow}</Eyebrow>
           <H2>{props.headline}</H2>
           <Body style={{ maxWidth: 760, fontFamily: fonts.medium }}>{props.intro}</Body>
-        </View>
-      </View>
+        </PhoneCentered>
+      </PhoneCentered>
 
       <View style={[styles.items, { flexDirection: isPhone ? 'column' : 'row' }]}>
         {props.items.map((item) => (
           <View key={item.title} style={[styles.item, { borderTopColor: props.accent }, !isPhone && { flex: 1 }]}>
-            <Text style={styles.itemTitle}>{item.title}</Text>
-            <Body>{item.text}</Body>
+            <Text style={[styles.itemTitle, isPhone && { textAlign: 'center' }]}>{item.title}</Text>
+            <Body style={isPhone ? { textAlign: 'center' } : undefined}>{item.text}</Body>
           </View>
         ))}
       </View>

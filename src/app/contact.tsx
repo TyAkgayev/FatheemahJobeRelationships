@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts, useBreakpoint } from '@/theme';
 import { contact } from '@/content';
 import { Button, ButtonRow, openHref } from '@/components/Button';
-import { Body, Eyebrow, H1, Page, Section } from '@/components/Layout';
+import { Body, Eyebrow, H1, Page, PhoneCentered, Section } from '@/components/Layout';
 
 const METHODS = [
   { label: 'Call', value: contact.phoneDisplay, href: contact.phoneHref },
@@ -18,7 +18,7 @@ export default function Contact() {
   return (
     <Page>
       <Section background={colors.blush}>
-        <View style={{ maxWidth: 760, gap: 16 }}>
+        <PhoneCentered style={{ maxWidth: 760, gap: 16 }}>
           <Eyebrow>Contact</Eyebrow>
           <H1>Let's get to work.</H1>
           <Body>
@@ -29,7 +29,7 @@ export default function Contact() {
             <Button label={`Call ${contact.phoneDisplay}`} href={contact.phoneHref} size="lg" />
             <Button label={`Text ${contact.phoneDisplay}`} href={contact.smsHref} variant="outline" size="lg" />
           </ButtonRow>
-        </View>
+        </PhoneCentered>
       </Section>
 
       <Section>
@@ -41,17 +41,17 @@ export default function Contact() {
               onPress={() => openHref(m.href)}
               style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
                 styles.card,
-                !isPhone && { width: '31.5%' },
+                isPhone ? { alignItems: 'center' } : { width: '31.5%' },
                 (pressed || hovered) && { borderColor: colors.magenta },
               ]}
             >
               <Text style={styles.cardLabel}>{m.label}</Text>
-              <Text style={[styles.cardValue, isPhone && { fontSize: 15 }]}>{m.value}</Text>
+              <Text style={[styles.cardValue, isPhone && { fontSize: 15, textAlign: 'center' }]}>{m.value}</Text>
             </Pressable>
           ))}
         </View>
 
-        <Text style={styles.note}>
+        <Text style={[styles.note, isPhone && { textAlign: 'center' }]}>
           Telehealth sessions for individuals, couples, and families. If you are in crisis, call or text 988 or
           dial 911.
         </Text>

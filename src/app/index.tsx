@@ -3,7 +3,7 @@ import { Link, type Href } from 'expo-router';
 import { colors, fonts, useBreakpoint } from '@/theme';
 import { contact } from '@/content';
 import { Button, ButtonRow } from '@/components/Button';
-import { Body, Eyebrow, H1, H2, Page, Section } from '@/components/Layout';
+import { Body, Eyebrow, H1, H2, Page, PhoneCentered, Section, useCentered } from '@/components/Layout';
 import { ConnectingShape, GroundingShape } from '@/components/Shapes';
 import { CtaBlock } from '@/components/CtaBlock';
 
@@ -15,8 +15,8 @@ export default function Home() {
       {/* Hero */}
       <Section background={colors.blush}>
         <View style={[styles.hero, { flexDirection: isPhone ? 'column-reverse' : 'row' }]}>
-          <View style={{ flex: isPhone ? undefined : 1.3, gap: 18 }}>
-            <Eyebrow>Telehealth · Therapy Available 24/7</Eyebrow>
+          <PhoneCentered style={{ flex: isPhone ? undefined : 1.3, gap: 18 }}>
+            <Eyebrow>{'Telehealth · Therapy Available\u00A024/7'}</Eyebrow>
             <H1>Our problems are not just 9–5. Your therapist shouldn't be either.</H1>
             <Body>
               I'm Mrs. Fateemah Jobe, a Marriage and Family Therapist specializing in relationships and Sex
@@ -27,7 +27,7 @@ export default function Home() {
               <Button label={`Call ${contact.phoneDisplay}`} href={contact.phoneHref} size="lg" />
               <Button label={`Text ${contact.phoneDisplay}`} href={contact.smsHref} variant="outline" size="lg" />
             </ButtonRow>
-          </View>
+          </PhoneCentered>
 
           <View style={[styles.portraitWrap, { flex: isPhone ? undefined : 1 }]}>
             <View style={[styles.ring, { width: isPhone ? 190 : 280, height: isPhone ? 190 : 280 }]}>
@@ -46,8 +46,10 @@ export default function Home() {
 
       {/* The "We Tackle the Heavy Stuff" split grid */}
       <Section>
-        <Eyebrow>Find your starting point</Eyebrow>
-        <H2>We Tackle the Heavy Stuff</H2>
+        <PhoneCentered>
+          <Eyebrow>Find your starting point</Eyebrow>
+          <H2>We Tackle the Heavy Stuff</H2>
+        </PhoneCentered>
         <View style={[styles.grid, { flexDirection: isPhone ? 'column' : 'row' }]}>
           <RouteCard
             shape={<GroundingShape />}
@@ -88,14 +90,32 @@ function RouteCard(props: { shape: React.ReactNode; heading: string; text: strin
   const { isPhone } = useBreakpoint();
   return (
     <View style={[styles.card, !isPhone && { flex: 1 }]}>
-      {props.shape}
-      <Text style={styles.cardHeading}>{props.heading}</Text>
-      <Body>{props.text}</Body>
-      <View style={{ flexGrow: 1 }} />
-      <Link href={props.href} style={styles.cardLink}>
-        {props.linkLabel}
-      </Link>
+      <PhoneCentered style={{ flexGrow: 1, gap: 14 }}>
+        {props.shape}
+        <CardText heading={props.heading} text={props.text} />
+        <View style={{ flexGrow: 1 }} />
+        <CardLink href={props.href} label={props.linkLabel} />
+      </PhoneCentered>
     </View>
+  );
+}
+
+function CardText({ heading, text }: { heading: string; text: string }) {
+  const centered = useCentered();
+  return (
+    <>
+      <Text style={[styles.cardHeading, centered && { textAlign: 'center' }]}>{heading}</Text>
+      <Body>{text}</Body>
+    </>
+  );
+}
+
+function CardLink({ href, label }: { href: Href; label: string }) {
+  const centered = useCentered();
+  return (
+    <Link href={href} style={[styles.cardLink, centered && { textAlign: 'center' }]}>
+      {label}
+    </Link>
   );
 }
 

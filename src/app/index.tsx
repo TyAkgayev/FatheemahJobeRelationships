@@ -17,10 +17,10 @@ export default function Home() {
         <View style={[styles.hero, { flexDirection: isPhone ? 'column-reverse' : 'row' }]}>
           <PhoneCentered style={{ flex: isPhone ? undefined : 1.3, gap: 18 }}>
             <Eyebrow>{'Telehealth · Therapy Available\u00A024/7'}</Eyebrow>
-            <H1>Our problems are not just 9–5. Your therapist shouldn't be either.</H1>
+            <H1>Our problems are not just 9–5. Your therapist shouldn&apos;t be either.</H1>
             <Body>
-              I'm Mrs. Fateemah Jobe, a Marriage and Family Therapist specializing in relationships and Sex
-              Therapy. I'm committed to providing an empowering, supportive, and safe space for individuals,
+              I&apos;m Mrs. Fateemah Jobe, a Marriage and Family Therapist specializing in relationships and Sex
+              Therapy. I&apos;m committed to providing an empowering, supportive, and safe space for individuals,
               couples and families navigating a wide range of relational, individual and sexual challenges.
             </Body>
             <ButtonRow style={{ marginTop: 6 }}>

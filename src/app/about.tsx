@@ -39,7 +39,7 @@ export default function About() {
             <H2>Active collaboration, no passive nodding.</H2>
           </PhoneCentered>
           <Body>
-            I don't just sit back, nod, and ask "how does that make you feel?" You deserve more than that. We talk
+            I don&apos;t just sit back, nod, and ask &quot;how does that make you feel?&quot; You deserve more than that. We talk
             about intimacy, sex, and relationship (family, friends, intimate partners) issues with absolute
             confidence, total privacy, and zero judgment. No tiptoeing—just real solutions!
           </Body>

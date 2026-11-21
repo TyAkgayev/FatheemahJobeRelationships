@@ -20,7 +20,7 @@ export default function Contact() {
       <Section background={colors.blush}>
         <PhoneCentered style={{ maxWidth: 760, gap: 16 }}>
           <Eyebrow>Contact</Eyebrow>
-          <H1>Let's get to work.</H1>
+          <H1>Let&apos;s get to work.</H1>
           <Body>
             Have you ever had a therapist available 24/7? Call or text me at {contact.phoneDisplay} to get
             started, or reach out any way that feels comfortable.

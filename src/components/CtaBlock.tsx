@@ -14,7 +14,7 @@ export function CtaBlock() {
           Ready to change the narrative?
         </Text>
         <Text style={styles.text}>
-          You don't have to stay stuck in the same exhausting patterns. Let's get to work. Call or text me
+          You don&apos;t have to stay stuck in the same exhausting patterns. Let&apos;s get to work. Call or text me
           today at {contact.phoneDisplay}.
         </Text>
         <ButtonRow center style={{ marginTop: 8 }}>
